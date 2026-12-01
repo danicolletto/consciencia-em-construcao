@@ -5,9 +5,10 @@
 ## Arquivos
 - `index.html`: o app (visual e funcionamento)
 - `q1.js` a `q6.js`: as citações, separadas por época
+- `e1.js` a `e8.js`: as reflexões aprofundadas (Contexto, O que significa, No dia a dia), ligadas a cada citação pelo número da sua posição (0 a 364)
 
 ## Publicar no GitHub Pages
-1. Envie todos os arquivos para a raiz do repositório.
+1. Envie todos os arquivos (16 ao todo) para a raiz do repositório.
 2. Vá em **Settings → Pages**.
 3. Em **Source**, escolha **Deploy from a branch**, branch `main`, pasta `/ (root)`, e salve.
 4. Em 1 a 2 minutos o app estará em `https://SEU-USUARIO.github.io/NOME-DO-REPOSITORIO/`.
