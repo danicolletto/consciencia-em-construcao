@@ -4,7 +4,7 @@
 
 ## Arquivos
 - `index.html`: o app (visual e funcionamento)
-- `q1.js` a `q6.js`: as citações, separadas por época
+- `q0.js` a `q6.js`: as citações, separadas por época
 - `e1.js` a `e8.js`: as reflexões aprofundadas (Contexto, O que significa, No dia a dia), ligadas a cada citação pelo número da sua posição (0 a 364)
 
 ## Publicar no GitHub Pages

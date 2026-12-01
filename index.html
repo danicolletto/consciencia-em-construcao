@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Consciência em Construção</title>
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#8c6f56">
@@ -12,188 +12,245 @@
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Inter+Tight:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 /* VOICE: calma, íntima, reflexiva — tons pastéis terrosos, muito ar
-   IDEA: um caderno de anotações filosóficas (commonplace book) aberto na página do dia
-   PICTURE: o próprio cartão da citação, grande, com a reflexão e a pergunta
+   IDEA: um caderno de reflexões: capa com a página do dia, uma página por citação, um índice por mês
+   PICTURE: o cartão da citação do dia, grande, sozinho na tela inicial
    COLOUR and TYPE: bege de papel, marrom café com leite, acento dourado; Fraunces + Inter Tight
-   LAYOUT: título curto, cartão no topo, filtros, controles, depois o índice de todas as citações */
+   LAYOUT: telas separadas (Hoje, Citação, Explorar, Guardadas) com barra de navegação fixa embaixo */
 :root{color-scheme:light dark;
 --bg:light-dark(#f6f0e7,#1e1712);--ink:light-dark(#4a3627,#efe4d4);--soft:light-dark(#8a7360,#b9a48e);
---deep:light-dark(#8c6f56,#3b2d22);--on:#fffaf2;--acc:#d4ae5f;--line:light-dark(#e6dccd,#3a2e25);--chip:light-dark(#efe5d6,#2a211a)}
+--deep:light-dark(#8c6f56,#3b2d22);--on:#fffaf2;--acc:#d4ae5f;--gold:light-dark(#9a7425,#e2c27a);
+--line:light-dark(#e6dccd,#3a2e25);--chip:light-dark(#efe5d6,#2a211a);--paper:light-dark(#fffaf3,#261d17)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Inter Tight",system-ui,sans-serif;overflow-x:clip}
-.wrap{max-width:860px;margin:0 auto;padding:clamp(20px,4vw,48px) max(5vw,16px)}
-header h1{font:600 clamp(26px,5vw,38px)/1.05 Fraunces,Georgia,serif;margin:0 0 6px;text-wrap:balance}
-header p{margin:0;color:var(--soft);max-width:60ch}
-.card{background:var(--deep);color:var(--on);border-radius:22px;padding:clamp(22px,5vw,48px);margin:22px 0 18px;position:relative;overflow:hidden}
-.card::before{content:"\201C";position:absolute;right:18px;top:-30px;font:600 200px/1 Fraunces,serif;color:rgba(255,255,255,.07);pointer-events:none}
-.tag{font-size:13px;color:#f6e3b4;margin:0 0 14px}
-.day{font:600 14px "Inter Tight",sans-serif;color:#f1e6d6;margin:0 0 6px}
-.search{width:100%;font:16px "Inter Tight",sans-serif;min-height:46px;padding:0 14px;border-radius:12px;border:1px solid var(--line);background:var(--chip);color:var(--ink);margin:0 0 10px}
-.search:focus-visible{outline:3px solid var(--acc);outline-offset:1px}
-.list .d{font-size:12px;color:var(--soft);font-weight:600}
-blockquote{margin:0;font:400 clamp(22px,4.2vw,32px)/1.25 Fraunces,Georgia,serif;text-wrap:pretty}
-.who{margin:18px 0 0;font-weight:600}
+.wrap{max-width:720px;margin:0 auto;padding:max(20px,env(safe-area-inset-top)) max(5vw,18px) calc(110px + env(safe-area-inset-bottom))}
+.view{display:none}.view.on{display:block}
+@media(prefers-reduced-motion:no-preference){.view.on{animation:f .35s ease}@keyframes f{from{opacity:0;transform:translateY(8px)}}}
+.brand{display:flex;align-items:center;gap:10px;font:600 17px Fraunces,Georgia,serif;margin:0 0 28px}
+.brand svg{width:34px;height:34px;flex:none}
+.hello{color:var(--soft);font-size:15px;margin:0}
+h1{font:600 clamp(28px,6vw,40px)/1.08 Fraunces,Georgia,serif;margin:2px 0 22px;text-wrap:balance}
+h2{font:600 clamp(24px,5vw,32px)/1.1 Fraunces,Georgia,serif;margin:0 0 16px}
+.card{background:var(--deep);color:var(--on);border-radius:24px;padding:clamp(24px,6vw,44px);position:relative;overflow:hidden}
+.card::before{content:"\201C";position:absolute;right:16px;top:-34px;font:600 210px/1 Fraunces,serif;color:rgba(255,255,255,.08);pointer-events:none}
+.meta{font:600 13px "Inter Tight",sans-serif;color:#f6e3b4;margin:0 0 14px}
+blockquote{margin:0;font:400 clamp(23px,5vw,32px)/1.28 Fraunces,Georgia,serif;text-wrap:pretty}
+.who{margin:20px 0 0;font-weight:600}
 .src{margin:2px 0 0;font-size:14px;color:#f1e6d6}
-.src i{font-style:italic}
-.ref{border-top:1px solid rgba(246,227,180,.35);margin-top:24px;padding-top:20px;display:grid;gap:14px}
-.ref h3{margin:0 0 4px;font-size:13px;font-weight:600;color:#f6e3b4}
-.ref p{margin:0;max-width:66ch}
-.ask{background:rgba(255,250,242,.12);border-radius:14px;padding:14px 16px}
-.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
-.chips button,.ctl button{font:500 15px "Inter Tight",sans-serif;min-height:44px;border-radius:999px;border:1px solid var(--line);background:var(--chip);color:var(--ink);padding:0 16px;cursor:pointer}
-.chips button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.ctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
-.ctl .pri{background:var(--acc);border-color:var(--acc);color:#3a2a1c;font-weight:600}
-.ctl svg{width:18px;height:18px;vertical-align:-3px;margin-right:6px}
+.btn{font:600 15px "Inter Tight",sans-serif;min-height:46px;border-radius:999px;border:1px solid var(--line);background:var(--chip);color:var(--ink);padding:0 18px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none}
+.btn svg{width:18px;height:18px}
+.btn.pri{background:var(--acc);border-color:var(--acc);color:#3a2a1c}
+.card .btn.pri{margin-top:26px}
+.btn:focus-visible,a:focus-visible,textarea:focus-visible,input:focus-visible,.tab:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:16px}
+.quiet{color:var(--soft);font-size:14px;margin:26px 0 0;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.quiet a{color:var(--ink);font-weight:600}
+.back{all:unset;cursor:pointer;color:var(--soft);font-weight:600;display:inline-flex;align-items:center;gap:6px;min-height:44px;margin:0 0 10px}
+.back svg{width:18px;height:18px}
+.tabs{display:flex;gap:6px;margin:22px 0 0;background:var(--chip);border-radius:999px;padding:5px;border:1px solid var(--line)}
+.tab{flex:1;font:600 14px "Inter Tight",sans-serif;min-height:42px;border:0;border-radius:999px;background:none;color:var(--soft);cursor:pointer;padding:0 6px}
+.tab[aria-selected=true]{background:var(--deep);color:var(--on)}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:20px 22px;margin-top:10px;min-height:150px}
+.panel p{margin:0;font-size:17px;max-width:62ch}
+.step{color:var(--soft);font-size:13px;margin:0 0 6px;font-weight:600}
+.ask{margin-top:18px;border-radius:18px;padding:20px 22px;background:var(--chip);border:1px solid var(--line)}
+.ask h3{margin:0 0 4px;font:600 13px "Inter Tight",sans-serif;color:var(--gold)}
+.ask .pq{font:400 19px/1.35 Fraunces,Georgia,serif;margin:0 0 12px}
+textarea{width:100%;min-height:96px;font:16px/1.5 "Inter Tight",sans-serif;color:var(--ink);background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:12px 14px;resize:vertical}
+.hint{font-size:13px;color:var(--soft);margin:6px 0 0}
 .fav[aria-pressed=true] svg{fill:var(--acc);stroke:var(--acc)}
-button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
-.insta{display:inline-flex;align-items:center;gap:8px;margin-top:14px;min-height:44px;padding:0 16px;border-radius:999px;background:var(--chip);border:1px solid var(--line);color:var(--ink);font-weight:600;text-decoration:none}
-.insta:hover{border-color:var(--acc)}.insta:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
-.insta svg{width:18px;height:18px}
-.count{color:var(--soft);font-size:14px;margin-left:auto}
+.pager{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:22px}
+.pager .btn{width:100%}
 .toast{min-height:22px;font-size:14px;color:var(--soft);margin:10px 0 0}
-h2{font:600 24px/1.1 Fraunces,serif;margin:44px 0 12px}
-.list{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
-.list li{border-bottom:1px solid var(--line)}
-.list button{all:unset;box-sizing:border-box;display:block;width:100%;padding:14px 4px;cursor:pointer}
-.list button:focus-visible{outline:3px solid var(--acc)}
-.list .q{font-family:Fraunces,serif;font-size:17px;line-height:1.35}
-.list .a{font-size:13px;color:var(--soft);margin-top:3px}
-.list li.on .q{color:light-dark(#9a7425,#e2c27a)}
-footer{color:var(--soft);font-size:13px;margin-top:36px;max-width:66ch}
-@media(max-width:600px){.count{width:100%;margin:4px 0 0}}
-@media(prefers-reduced-motion:no-preference){.card.in{animation:f .45s ease}@keyframes f{from{opacity:.3;transform:translateY(6px)}}}
+.search{width:100%;font:16px "Inter Tight",sans-serif;min-height:48px;padding:0 16px;border-radius:14px;border:1px solid var(--line);background:var(--paper);color:var(--ink)}
+.scroll{display:flex;gap:8px;overflow-x:auto;padding:12px 0 4px;scrollbar-width:none}.scroll::-webkit-scrollbar{display:none}
+.chip{flex:none;font:500 14px "Inter Tight",sans-serif;min-height:40px;border-radius:999px;border:1px solid var(--line);background:var(--chip);color:var(--ink);padding:0 14px;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.list{list-style:none;margin:12px 0 0;padding:0}
+.list a{display:grid;grid-template-columns:52px 1fr;gap:12px;align-items:start;padding:14px 4px;border-bottom:1px solid var(--line);color:inherit;text-decoration:none}
+.list .n{font:600 22px/1 Fraunces,serif;color:var(--gold);text-align:center;padding-top:2px}
+.list .n small{display:block;font:600 11px "Inter Tight",sans-serif;color:var(--soft);margin-top:3px}
+.list .a{font-weight:600;font-size:15px}
+.list .q{font:400 16px/1.35 Fraunces,serif;color:var(--soft);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.list a.today .n{color:var(--ink)}
+.empty{color:var(--soft);padding:24px 4px}
+nav{position:fixed;left:0;right:0;bottom:0;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(10px);border-top:1px solid var(--line);padding:6px 8px calc(6px + env(safe-area-inset-bottom));display:flex;justify-content:center;z-index:5}
+nav div{display:grid;grid-template-columns:repeat(3,1fr);width:100%;max-width:480px}
+nav a{display:flex;flex-direction:column;align-items:center;gap:2px;min-height:54px;justify-content:center;color:var(--soft);text-decoration:none;font-size:12px;font-weight:600;border-radius:12px}
+nav a svg{width:22px;height:22px}
+nav a[aria-current=page]{color:var(--ink)}
+nav a[aria-current=page] svg{stroke:var(--gold)}
+footer{color:var(--soft);font-size:13px;margin-top:34px;max-width:62ch}
 </style>
 </head>
 <body>
 <div class="wrap">
-<header>
-<h1>Consciência em Construção</h1>
-<p>365 citações reais, uma para cada dia do ano, com a fonte exata, uma reflexão e uma pergunta para levar com você.</p>
-<a class="insta" href="https://www.instagram.com/cons.cienciaemconstrucao/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>Siga @cons.cienciaemconstrucao</a>
-</header>
 
-<article class="card" id="card" aria-live="polite">
-<p class="day" id="day"></p>
-<p class="tag" id="tag"></p>
-<blockquote id="q"></blockquote>
-<p class="who" id="who"></p>
-<p class="src" id="src"></p>
-<div class="ref">
-<div><h3>Contexto</h3><p id="rc"></p></div>
-<div><h3>O que significa</h3><p id="rs"></p></div>
-<div><h3>No dia a dia</h3><p id="rd"></p></div>
-<div class="ask"><h3>Pergunta para você</h3><p id="p"></p></div>
-</div>
+<section class="view" id="v-inicio">
+<div class="brand"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="31" fill="#8c6f56"/><path d="M32 16c9 0 13 8 13 17 0 9-5 15-13 15s-13-6-13-15c0-9 4-17 13-17z" fill="#d9b876"/><path d="M22 22l-1-8 7 5zM42 22l1-8-7 5z" fill="#d9b876"/><circle cx="26.5" cy="27" r="5" fill="#fffaf0"/><circle cx="37.5" cy="27" r="5" fill="#fffaf0"/><circle cx="26.5" cy="27.4" r="2.6" fill="#3a2a1c"/><circle cx="37.5" cy="27.4" r="2.6" fill="#3a2a1c"/><path d="M30.5 31h3l-1.5 3z" fill="#a8742f"/></svg>Consciência em Construção</div>
+<p class="hello" id="hello"></p>
+<h1>A reflexão de hoje</h1>
+<article class="card">
+<p class="meta" id="h-meta"></p>
+<blockquote id="h-q"></blockquote>
+<p class="who" id="h-who"></p>
+<a class="btn pri" id="h-go" href="#">Ler a reflexão<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
 </article>
-
-<div class="chips" id="chips" role="group" aria-label="Filtrar por tema"></div>
-<div class="ctl">
-<button id="prev" aria-label="Citação anterior">Anterior</button>
-<button id="today">Hoje</button>
-<button id="rand" class="pri">Outra reflexão</button>
-<button id="next" aria-label="Próxima citação">Próxima</button>
-<button id="fav" class="fav" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7.5-4.6-9.5-9.2C1.2 8.6 3.4 5 7 5c2 0 3.4 1.1 5 3 1.6-1.9 3-3 5-3 3.6 0 5.8 3.6 4.5 6.8C19.5 16.4 12 21 12 21z"/></svg>Guardar</button>
-<button id="copy">Copiar legenda</button>
-<span class="count" id="count"></span>
+<div class="row">
+<button class="btn" id="h-rand"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M16 3h5v5M4 20 21 3M21 16v5h-5M15 15l6 6M4 4l5 5"/></svg>Surpreenda-me</button>
+<a class="btn" href="#explorar">Ver o calendário</a>
 </div>
-<p class="toast" id="toast" role="status"></p>
+<p class="quiet">Uma citação real por dia, com fonte, contexto e uma pergunta para você.</p>
+<p class="quiet"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>Siga no Instagram: <a href="https://www.instagram.com/cons.cienciaemconstrucao/" target="_blank" rel="noopener">@cons.cienciaemconstrucao</a></p>
+</section>
 
-<h2>Calendário de reflexões</h2>
-<input class="search" id="search" type="search" placeholder="Buscar por autor, obra ou palavra" aria-label="Buscar citações">
-<ul class="list" id="list"></ul>
+<section class="view" id="v-dia">
+<button class="back" id="d-back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>Voltar</button>
+<article class="card">
+<p class="meta" id="d-meta"></p>
+<blockquote id="d-q"></blockquote>
+<p class="who" id="d-who"></p>
+<p class="src" id="d-src"></p>
+</article>
+<div class="tabs" role="tablist" aria-label="Partes da reflexão">
+<button class="tab" role="tab" data-t="0" aria-selected="true">Contexto</button>
+<button class="tab" role="tab" data-t="1" aria-selected="false">Significado</button>
+<button class="tab" role="tab" data-t="2" aria-selected="false">Na prática</button>
+</div>
+<div class="panel" role="tabpanel" aria-live="polite"><p class="step" id="d-step"></p><p id="d-text"></p></div>
+<div class="row"><button class="btn" id="d-nextpart">Continuar a leitura</button></div>
+<div class="ask">
+<h3>Pergunta para você</h3>
+<p class="pq" id="d-p"></p>
+<textarea id="d-note" placeholder="Escreva aqui a sua resposta…" aria-label="Sua resposta"></textarea>
+<p class="hint" id="d-saved">Sua resposta fica salva só neste aparelho.</p>
+</div>
+<div class="row">
+<button class="btn fav" id="d-fav" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7.5-4.6-9.5-9.2C1.2 8.6 3.4 5 7 5c2 0 3.4 1.1 5 3 1.6-1.9 3-3 5-3 3.6 0 5.8 3.6 4.5 6.8C19.5 16.4 12 21 12 21z"/></svg><span>Guardar</span></button>
+<button class="btn" id="d-copy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>Copiar legenda</button>
+</div>
+<p class="toast" id="d-toast" role="status"></p>
+<div class="pager"><a class="btn" id="d-prev" href="#">← Dia anterior</a><a class="btn" id="d-next" href="#">Próximo dia →</a></div>
+</section>
 
-<footer><p style="margin:0 0 10px">Acompanhe as reflexões no Instagram: <a href="https://www.instagram.com/cons.cienciaemconstrucao/" target="_blank" rel="noopener" style="color:inherit;font-weight:600">@cons.cienciaemconstrucao</a></p>Traduções livres para o português a partir dos originais ou de traduções consagradas; a referência indica obra e passagem para conferência. Nenhuma frase popular de autoria duvidosa foi incluída. Seus favoritos ficam salvos apenas neste navegador.</footer>
+<section class="view" id="v-explorar">
+<h2>Calendário</h2>
+<input class="search" id="x-search" type="search" placeholder="Buscar por autor, obra ou palavra" aria-label="Buscar citações">
+<div class="scroll" id="x-themes" role="group" aria-label="Temas"></div>
+<div class="scroll" id="x-months" role="group" aria-label="Meses"></div>
+<ul class="list" id="x-list"></ul>
+</section>
+
+<section class="view" id="v-guardadas">
+<h2>Guardadas</h2>
+<p class="hello">As citações que você guardou e as que você respondeu.</p>
+<ul class="list" id="g-list"></ul>
+<footer>Traduções livres para o português a partir dos originais ou de traduções consagradas; a referência indica obra e passagem para conferência. Favoritos e respostas ficam salvos apenas neste aparelho.</footer>
+</section>
+
 </div>
 
-<script src="q1.js"></script><script src="q2.js"></script><script src="q3.js"></script><script src="q4.js"></script><script src="q5.js"></script><script src="q6.js"></script><script src="e1.js"></script><script src="e2.js"></script><script src="e3.js"></script><script src="e4.js"></script><script src="e5.js"></script><script src="e6.js"></script><script src="e7.js"></script><script src="e8.js"></script>
+<nav aria-label="Navegação"><div>
+<a href="#" data-v="inicio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>Hoje</a>
+<a href="#explorar" data-v="explorar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Calendário</a>
+<a href="#guardadas" data-v="guardadas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7.5-4.6-9.5-9.2C1.2 8.6 3.4 5 7 5c2 0 3.4 1.1 5 3 1.6-1.9 3-3 5-3 3.6 0 5.8 3.6 4.5 6.8C19.5 16.4 12 21 12 21z"/></svg>Guardadas</a>
+</div></nav>
+
+<script src="q0.js"></script><script src="q1.js"></script><script src="q2.js"></script><script src="q3.js"></script><script src="q4.js"></script><script src="q5.js"></script><script src="q6.js"></script>
+<script src="e1.js"></script><script src="e2.js"></script><script src="e3.js"></script><script src="e4.js"></script><script src="e5.js"></script><script src="e6.js"></script><script src="e7.js"></script><script src="e8.js"></script>
 <script>
 {
 const T={auto:"Autoconhecimento",crit:"Pensamento crítico",lib:"Liberdade",frat:"Fraternidade"};
-const D=[
-{a:"Sócrates (por Platão)",q:"Uma vida sem exame não é digna de ser vivida pelo ser humano.",o:"Platão, Apologia de Sócrates, 38a (c. 399 a.C.)",t:["auto","crit"],r:"Sócrates disse isso diante do tribunal que o condenaria à morte. Preferiu morrer a parar de perguntar. Examinar a vida não é viver ansioso, é recusar o piloto automático: saber por que se faz o que se faz.",p:"Que hábito seu você nunca parou para questionar?"},
-{a:"Heráclito",q:"Busquei a mim mesmo.",o:"Fragmento DK 22 B101 (c. 500 a.C.)",t:["auto"],r:"Três palavras de um pensador que via tudo em transformação. Se tudo muda, inclusive nós, conhecer-se não é descobrir uma resposta pronta, é uma investigação que nunca termina.",p:"Em que você é hoje diferente de quem era há cinco anos?"},
-{a:"Epicteto",q:"Não são as coisas que perturbam os homens, mas as opiniões que eles têm sobre as coisas.",o:"Encheirídion (Manual), §5 (c. 125 d.C.)",t:["auto","lib"],r:"Epicteto nasceu escravizado e ensinou que, entre o fato e a reação, existe o julgamento que fazemos. Não é negar a dor, é perceber quanto do sofrimento vem da história que contamos sobre ela.",p:"O que está te incomodando hoje é o fato em si ou a interpretação que você fez dele?"},
-{a:"Epicteto",q:"Algumas coisas dependem de nós; outras não dependem de nós.",o:"Encheirídion (Manual), §1 (c. 125 d.C.)",t:["lib"],r:"É a primeira frase do Manual e a base de todo o estoicismo. Nossos juízos, escolhas e esforços dependem de nós; a opinião alheia, o passado e o resultado final, não. Liberdade começa por saber onde está a fronteira.",p:"Quanta energia você gastou esta semana com algo que não depende de você?"},
-{a:"Marco Aurélio",q:"Olha para dentro. Dentro está a fonte do bem, e ela pode sempre jorrar, se sempre cavares.",o:"Meditações, livro VII, §59 (c. 170–180 d.C.)",t:["auto"],r:"O imperador mais poderoso do mundo escrevia estas notas só para si, no meio de guerras. Ele não buscava o bem em títulos ou aplausos, mas num trabalho interior contínuo, como quem cava um poço.",p:"Qual pequena prática diária te ajuda a 'cavar' dentro de você?"},
-{a:"Sêneca",q:"Tudo, Lucílio, nos é alheio; só o tempo é nosso.",o:"Cartas a Lucílio, Carta 1 (c. 62–65 d.C.)",t:["auto"],r:"Bens, cargos e até a saúde podem ser tirados. O tempo é a única posse verdadeira, e mesmo assim o entregamos a qualquer um, sem cobrar. Sêneca convida a contabilizar as horas como contabilizamos o dinheiro.",p:"A quem ou a quê você tem dado seu tempo sem perceber?"},
-{a:"Sêneca",q:"Não recebemos uma vida breve, mas a tornamos breve.",o:"Sobre a Brevidade da Vida, cap. 1 (c. 49 d.C.)",t:["auto","lib"],r:"A vida não é curta demais; é mal usada. Adiamos o essencial para um futuro que ninguém garante. A frase não pede pressa, pede presença.",p:"O que você está adiando que, no fundo, considera importante?"},
-{a:"Epicuro",q:"Que ninguém, sendo jovem, demore a filosofar, nem, sendo velho, se canse de filosofar.",o:"Carta a Meneceu, §122 (séc. III a.C.)",t:["crit"],r:"Para Epicuro, filosofar não era coisa de especialista, mas cuidado com a própria alma, em qualquer idade. Nunca é cedo nem tarde para pensar com mais clareza sobre como viver.",p:"Que grande pergunta sobre a vida você deixou de se fazer?"},
-{a:"Aristóteles",q:"Tornamo-nos justos praticando atos justos, temperantes praticando atos temperantes, corajosos praticando atos corajosos.",o:"Ética a Nicômaco, livro II, cap. 1, 1103b (séc. IV a.C.)",t:["auto","frat"],r:"Ninguém nasce virtuoso: o caráter é construído pela repetição, como um músico aprende tocando. A boa notícia é que ele pode ser treinado, um gesto de cada vez.",p:"Que virtude você quer ter e qual ato pequeno a exercitaria hoje?"},
-{a:"Lao-Tsé",q:"Quem conhece os outros é sábio; quem conhece a si mesmo é iluminado.",o:"Tao Te Ching, cap. 33 (c. séc. IV a.C.)",t:["auto"],r:"Entender as pessoas é útil; entender a si mesmo é transformador. No mesmo capítulo, o texto diz que vencer os outros exige força, mas vencer a si mesmo exige verdadeira força.",p:"O que você entende melhor nos outros do que em si?"},
-{a:"Confúcio",q:"Saber que se sabe o que se sabe, e saber que não se sabe o que não se sabe: eis o verdadeiro saber.",o:"Analectos (Lunyu), 2.17 (compilado c. séc. V–IV a.C.)",t:["crit"],r:"Confúcio diz isso a um discípulo confiante demais. A honestidade intelectual começa por admitir os limites do que sabemos, e é isso que abre espaço para aprender.",p:"Sobre que assunto você fala com mais certeza do que realmente tem?"},
-{a:"Buda (Dhammapada)",q:"A mente precede todas as coisas; a mente é sua guia, a mente as forma.",o:"Dhammapada, verso 1 (cânone Pāli, c. séc. III a.C.)",t:["auto"],r:"O primeiro verso do Dhammapada coloca a mente na origem das ações e de suas consequências. Cuidar do que pensamos é cuidar do que nos tornamos e do que causamos nos outros.",p:"Que pensamento tem guiado seus dias ultimamente?"},
-{a:"Buda (Dhammapada)",q:"O eu é o refúgio do eu; que outro refúgio poderia haver?",o:"Dhammapada, verso 160 (cânone Pāli, c. séc. III a.C.)",t:["auto","lib"],r:"Não é um convite ao isolamento, mas à responsabilidade: ninguém pode fazer por nós o trabalho interior. Quem se torna seu próprio apoio fica menos refém da aprovação alheia.",p:"Quando foi a última vez que você foi um bom apoio para si mesmo?"},
-{a:"Santo Agostinho",q:"Os homens vão admirar as alturas dos montes, as ondas do mar, o curso dos rios e o movimento dos astros, e passam ao largo de si mesmos.",o:"Confissões, livro X, cap. 8 (c. 397–400)",t:["auto"],r:"Agostinho se espanta com a imensidão da memória e da mente humana, que achamos menos digna de admiração que uma paisagem. O maior território a explorar é interior.",p:"O que te surpreenderia se você se observasse com a mesma curiosidade de um viajante?"},
-{a:"Michel de Montaigne",q:"A maior coisa do mundo é saber pertencer a si mesmo.",o:"Ensaios, livro I, cap. 39, \"Da solidão\" (1580)",t:["lib","auto"],r:"Montaigne recomendava guardar uma 'loja dos fundos' só nossa, onde nossa liberdade não depende de ninguém. Pertencer a si não é egoísmo, é não se perder nas expectativas dos outros.",p:"Em que situação você sente que deixa de pertencer a si mesmo?"},
-{a:"René Descartes",q:"Nunca aceitar coisa alguma como verdadeira sem que a conhecesse evidentemente como tal.",o:"Discurso do Método, parte II, primeira regra (1637)",t:["crit"],r:"É a primeira das quatro regras do método cartesiano. Diante de notícias, boatos e opiniões, a dúvida metódica continua atual: suspender o juízo até ter boas razões.",p:"Que crença sua você nunca verificou de verdade?"},
-{a:"Blaise Pascal",q:"Toda a infelicidade dos homens vem de uma só coisa: não saber permanecer em repouso num quarto.",o:"Pensamentos, fr. 139 (Brunschvicg) / 136 (Lafuma) (publ. 1670)",t:["auto"],r:"Pascal via na agitação constante uma fuga de nós mesmos. Séculos antes das telas, ele já descrevia a dificuldade de ficar a sós com os próprios pensamentos.",p:"Você consegue ficar dez minutos em silêncio, sem estímulo algum? O que aparece?"},
-{a:"Baruch Espinosa",q:"Não rir, não lamentar, nem detestar, mas compreender.",o:"Tratado Político, cap. I, §4 (1677)",t:["crit"],r:"Espinosa queria estudar as ações humanas com a serenidade de quem estuda a natureza. Antes de zombar ou condenar, tentar entender as causas: é a base do pensamento crítico e da compaixão.",p:"Quem você julgou recentemente sem antes tentar compreender?"},
-{a:"Baruch Espinosa",q:"Tudo o que é excelente é tão difícil quanto raro.",o:"Ética, parte V, escólio da proposição 42 (1677)",t:["auto"],r:"É a última frase da Ética. Espinosa admite que o caminho para a liberdade interior é árduo, mas possível. A dificuldade não é sinal de erro, é parte do valor.",p:"Que conquista valiosa sua só veio depois de muita dificuldade?"},
-{a:"Jean-Jacques Rousseau",q:"O homem nasceu livre, e por toda parte encontra-se a ferros.",o:"Do Contrato Social, livro I, cap. 1 (1762)",t:["lib","crit"],r:"Rousseau questiona o que torna legítimas as correntes da vida social. A frase convida a perguntar quais limites aceitamos por acordo justo e quais apenas por costume ou medo.",p:"Que 'corrente' você carrega só porque sempre foi assim?"},
-{a:"Immanuel Kant",q:"Sapere aude! Tem a coragem de te servires do teu próprio entendimento!",o:"Resposta à pergunta: Que é o Esclarecimento?, 1784",t:["crit","lib"],r:"Para Kant, a menoridade não vem da falta de inteligência, mas da preguiça e do medo de pensar sem tutela. Esclarecer-se é ousar pensar por conta própria.",p:"Em que assunto você deixa os outros pensarem por você?"},
-{a:"Immanuel Kant",q:"Age de tal maneira que uses a humanidade, tanto na tua pessoa como na de qualquer outro, sempre ao mesmo tempo como fim e nunca simplesmente como meio.",o:"Fundamentação da Metafísica dos Costumes, 2ª seção (1785)",t:["frat"],r:"Cada pessoa tem dignidade, não preço. Usar alguém apenas como ferramenta para nossos objetivos é negar sua humanidade, e a regra vale também para como tratamos a nós mesmos.",p:"Em alguma relação sua, alguém virou apenas um meio para um fim?"},
-{a:"Mary Wollstonecraft",q:"Não desejo que elas tenham poder sobre os homens, mas sobre si mesmas.",o:"Reivindicação dos Direitos da Mulher, cap. 4 (1792)",t:["lib"],r:"Wollstonecraft defendia que a educação desse às mulheres razão e autonomia, não armas de sedução. A liberdade mais profunda é o domínio sobre a própria vida.",p:"Sobre que área da sua vida você gostaria de ter mais autonomia?"},
-{a:"Ralph Waldo Emerson",q:"Nada é, afinal, sagrado senão a integridade da sua própria mente.",o:"Autoconfiança (Self-Reliance), Ensaios, 1841",t:["lib","auto"],r:"Emerson defende confiar na própria voz interior em vez de se conformar à multidão. Integridade, aqui, é ser inteiro: pensar, dizer e fazer a mesma coisa.",p:"Onde há distância entre o que você pensa e o que você faz?"},
-{a:"Søren Kierkegaard",q:"A vida só pode ser compreendida olhando-se para trás; mas só pode ser vivida olhando-se para a frente.",o:"Diários, 1843 (caderno JJ, anotação 167)",t:["auto"],r:"Nunca teremos clareza total antes de agir. O sentido costuma aparecer depois, e por isso viver exige coragem para escolher sem todas as respostas.",p:"Que decisão você adia esperando uma certeza que talvez nunca venha?"},
-{a:"Henry David Thoreau",q:"Fui para os bosques porque desejava viver deliberadamente, enfrentar apenas os fatos essenciais da vida.",o:"Walden, cap. 2, \"Onde vivi e para que vivi\" (1854)",t:["lib"],r:"Thoreau passou dois anos numa cabana para descobrir do que realmente precisava. Viver deliberadamente é escolher, e não apenas acumular por inércia.",p:"Do que você poderia abrir mão para viver com mais intenção?"},
-{a:"John Stuart Mill",q:"Quem conhece apenas o seu lado da questão sabe pouco sobre ela.",o:"Sobre a Liberdade, cap. 2 (1859)",t:["crit"],r:"Mill defendia ouvir os melhores argumentos contrários, não as versões caricatas. Só quem entende bem a posição oposta pode dizer que tem razão de verdade.",p:"Você consegue explicar a opinião contrária à sua de um jeito que quem a defende aprovaria?"},
-{a:"John Stuart Mill",q:"Sobre si mesmo, sobre o próprio corpo e a própria mente, o indivíduo é soberano.",o:"Sobre a Liberdade, cap. 1 (1859)",t:["lib"],r:"É o princípio do dano: a sociedade só pode limitar a liberdade de alguém para evitar dano a outros. No que diz respeito apenas a nós, a escolha é nossa.",p:"Que escolha sobre sua própria vida você ainda deixa outros decidirem?"},
-{a:"Friedrich Nietzsche",q:"O que diz a tua consciência? — \"Deves tornar-te aquele que és.\"",o:"A Gaia Ciência, §270 (1882)",t:["auto"],r:"Nietzsche retoma o poeta grego Píndaro. Tornar-se quem se é não é encontrar uma essência pronta, é criar-se com coragem, abandonando o que foi imposto e não escolhido.",p:"O que em você é seu de verdade, e o que é só herança não examinada?"},
-{a:"Bertrand Russell",q:"A causa fundamental do problema é que, no mundo moderno, os estúpidos estão cheios de certezas, enquanto os inteligentes estão cheios de dúvidas.",o:"\"O Triunfo da Estupidez\" (1933), em Mortals and Others",t:["crit"],r:"Russell escreveu isso ao ver a ascensão dos fanatismos na Europa. Dúvida não é fraqueza: é o que nos mantém abertos a corrigir erros. Desconfiar das próprias certezas é um ato de inteligência.",p:"Qual é a sua certeza mais firme, e o que te faria mudar de ideia?"},
-{a:"Viktor Frankl",q:"Tudo pode ser tirado de uma pessoa, exceto uma coisa: a última das liberdades humanas — escolher a própria atitude em qualquer circunstância.",o:"Em Busca de Sentido (1946)",t:["lib"],r:"Frankl, psiquiatra, sobreviveu a campos de concentração e observou que, mesmo ali, alguns escolhiam a dignidade. Quando não podemos mudar a situação, ainda podemos escolher como respondemos a ela.",p:"Diante de uma situação que você não pode mudar, que atitude você quer escolher?"},
-{a:"Jean-Paul Sartre",q:"O homem está condenado a ser livre.",o:"O Existencialismo é um Humanismo (1946)",t:["lib"],r:"Condenado porque não escolheu nascer, e livre porque é responsável por tudo o que faz. Para Sartre, não há desculpas fixas: somos o que fazemos com o que fizeram de nós.",p:"Que desculpa você usa para não assumir uma escolha?"},
-{a:"Simone de Beauvoir",q:"Ninguém nasce mulher: torna-se mulher.",o:"O Segundo Sexo, vol. II, parte I (1949)",t:["lib","crit"],r:"Beauvoir mostra que muitos papéis tidos como 'naturais' são construídos pela cultura. Perceber isso abre espaço para escolher, em vez de apenas repetir o que nos foi ensinado sobre quem devemos ser.",p:"Que papel você exerce só porque lhe disseram que era o seu?"},
-{a:"Martin Luther King Jr.",q:"A injustiça em qualquer lugar é uma ameaça à justiça em todo lugar.",o:"Carta da Prisão de Birmingham (16 de abril de 1963)",t:["frat"],r:"Escrita de dentro de uma cela, a carta lembra que estamos presos numa rede de mutualidade. A injustiça contra um não é problema só dele: indiferença também é uma escolha.",p:"Que injustiça próxima de você você tem preferido não ver?"},
-{a:"Paulo Freire",q:"Ninguém educa ninguém, ninguém educa a si mesmo, os homens se educam entre si, mediatizados pelo mundo.",o:"Pedagogia do Oprimido, cap. 2 (1968)",t:["frat","crit"],r:"Freire critica a educação 'bancária', em que um deposita saber no outro. Aprender de verdade é diálogo: ninguém sabe tudo, ninguém ignora tudo, e crescemos juntos.",p:"O que você aprendeu recentemente com alguém de quem não esperava aprender?"}
-];
-(window.Q||[]).forEach(x=>D.push({a:x[0],q:x[1],o:x[2],t:x[3].split(" "),r:x[4],p:x[5]}));
-/* ordem fixa e misturada (semente constante) para variar autores dia a dia */
+const D=(window.Q||[]).map(x=>({a:x[0],q:x[1],o:x[2],t:x[3].split(" "),r:x[4],p:x[5]}));
+const E=window.E||{};
+const N=D.length;
+/* ordem fixa e misturada: o mesmo dia sempre traz a mesma citação */
 const ORD=D.map((_,i)=>i);{let s=20261127;const rnd=()=>(s=(s*1103515245+12345)%2147483648)/2147483648;for(let i=ORD.length-1;i>0;i--){const j=Math.floor(rnd()*(i+1));[ORD[i],ORD[j]]=[ORD[j],ORD[i]]}}
-const DAY={};ORD.forEach((qi,k)=>DAY[qi]=k);
 const MES=["janeiro","fevereiro","março","abril","maio","junho","julho","agosto","setembro","outubro","novembro","dezembro"];
-const dLabel=k=>{const d=new Date(2025,0,1+k);return `Dia ${k+1} · ${d.getDate()} de ${MES[d.getMonth()]}`};
+const MESC=["Jan","Fev","Mar","Abr","Mai","Jun","Jul","Ago","Set","Out","Nov","Dez"];
+const SEM=["Domingo","Segunda","Terça","Quarta","Quinta","Sexta","Sábado"];
+const dateOf=k=>new Date(2025,0,1+k);
+const dLabel=k=>{const d=dateOf(k);return `${d.getDate()} de ${MES[d.getMonth()]}`};
+const now=new Date();
+const today=Math.floor((new Date(now.getFullYear(),now.getMonth(),now.getDate())-new Date(now.getFullYear(),0,1))/864e5)%N;
 const $=id=>document.getElementById(id);
-let favs=[];try{favs=JSON.parse(localStorage.getItem("cc-favs")||"[]")}catch(e){}
-const save=()=>{try{localStorage.setItem("cc-favs",JSON.stringify(favs))}catch(e){}};
-let filt="all",pool=[],cur=0,term="";
-const now=new Date();const doy=Math.floor((new Date(now.getFullYear(),now.getMonth(),now.getDate())-new Date(now.getFullYear(),0,1))/864e5);
-const norm=s=>s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");
-const build=()=>{const t=norm(term);pool=ORD.filter(i=>(filt==="all"||(filt==="fav"?favs.includes(i):D[i].t.includes(filt)))&&(!t||norm(D[i].a+" "+D[i].q+" "+D[i].o).includes(t)))};
-const chips=[["all","Todas"],...Object.entries(T),["fav","Guardadas"]];
-$("chips").innerHTML=chips.map(([k,v])=>`<button data-k="${k}" aria-pressed="${k==="all"}">${v}</button>`).join("");
-const esc=s=>s.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const show=(i,anim=true)=>{
-  cur=i;const d=D[i];
-  $("day").textContent=dLabel(DAY[i]);$("tag").textContent=d.t.map(k=>T[k]).join(" · ");
-  $("q").textContent="“"+d.q+"”";$("who").textContent=d.a;$("src").textContent=d.o;
-  const ex=(window.E||{})[i]||[d.r,"",""];$("rc").textContent=ex[0];$("rs").textContent=ex[1];$("rd").textContent=ex[2];$("rs").parentNode.hidden=!ex[1];$("rd").parentNode.hidden=!ex[2];$("p").textContent=d.p;
-  $("fav").setAttribute("aria-pressed",favs.includes(i));
-  $("fav").lastChild.textContent=favs.includes(i)?"Guardada":"Guardar";
-  const pos=pool.indexOf(i);$("count").textContent=pos>=0?`${pos+1} de ${pool.length}`:"";
-  document.querySelectorAll("#list li").forEach(li=>li.classList.toggle("on",+li.dataset.i===i));
-  if(anim){const c=$("card");c.classList.remove("in");void c.offsetWidth;c.classList.add("in")}
-};
-const list=()=>{$("list").innerHTML=pool.length?pool.map(i=>`<li data-i="${i}"><button><div class="d">${dLabel(DAY[i])}</div><div class="q">${esc(D[i].q)}</div><div class="a">${esc(D[i].a)} — ${esc(D[i].o)}</div></button></li>`).join(""):`<li style="padding:16px 4px;color:var(--soft)">${filt==="fav"&&!term?"Nenhuma citação guardada ainda. Toque em “Guardar” nas que tocarem você.":"Nenhuma citação encontrada para essa busca."}</li>`;document.querySelectorAll("#list li").forEach(li=>li.classList.toggle("on",+li.dataset.i===cur))};
-const step=n=>{if(!pool.length)return;let p=pool.indexOf(cur);p=p<0?0:(p+n+pool.length)%pool.length;show(pool[p])};
-const toast=m=>{$("toast").textContent=m;clearTimeout(toast.t);toast.t=setTimeout(()=>$("toast").textContent="",2600)};
-$("chips").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;filt=b.dataset.k;
-  document.querySelectorAll("#chips button").forEach(x=>x.setAttribute("aria-pressed",x===b));build();list();
-  if(pool.length&&!pool.includes(cur))show(pool[0]);else show(cur,false)});
-$("today").onclick=()=>show(ORD[doy%ORD.length]);
-$("prev").onclick=()=>step(-1);$("next").onclick=()=>step(1);
-$("rand").onclick=()=>{if(pool.length<2)return step(1);let j;do{j=pool[Math.floor(Math.random()*pool.length)]}while(j===cur);show(j)};
-$("fav").onclick=()=>{const k=favs.indexOf(cur);k<0?favs.push(cur):favs.splice(k,1);save();
-  if(filt==="fav"){build();list()}show(cur,false);toast(k<0?"Guardada nas suas citações.":"Removida das guardadas.")};
-$("copy").onclick=async()=>{const d=D[cur];
-  const ex=(window.E||{})[cur];const ref=ex?`Contexto: ${ex[0]}\n\nO que significa: ${ex[1]}\n\nNo dia a dia: ${ex[2]}`:d.r;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const norm=s=>s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"");
+const load=(k,d)=>{try{return JSON.parse(localStorage.getItem(k)||"")??d}catch(e){return d}};
+const store=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+let favs=load("cc-favs",[]);if(!Array.isArray(favs))favs=[];
+let notes=load("cc-notes",{});if(typeof notes!=="object"||!notes)notes={};
+const parts=k=>{const i=ORD[k],d=D[i],e=E[i];return e?e:[d.r,"",""]};
+const item=k=>{const i=ORD[k],d=D[i],dt=dateOf(k);return `<li><a href="#dia-${k+1}"${k===today?' class="today"':""}><span class="n">${dt.getDate()}<small>${MESC[dt.getMonth()]}</small></span><span><span class="a">${esc(d.a)}</span><span class="q">${esc(d.q)}</span></span></a></li>`};
+
+/* ---- Hoje ---- */
+const renderHome=()=>{const d=D[ORD[today]],dt=dateOf(today);
+  $("hello").textContent=`${SEM[now.getDay()]}, ${now.getDate()} de ${MES[now.getMonth()]}`;
+  $("h-meta").textContent=d.t.map(k=>T[k]).join(" · ");
+  $("h-q").textContent="“"+d.q+"”";$("h-who").textContent=d.a;$("h-go").href="#dia-"+(today+1)};
+$("h-rand").onclick=()=>{let k;do{k=Math.floor(Math.random()*N)}while(k===today);location.hash="dia-"+(k+1)};
+
+/* ---- Página da citação ---- */
+let cur=0,part=0,from="inicio";
+const STEPS=["Quem escreveu, quando e por quê","A ideia central","Um exercício para hoje"];
+const showPart=n=>{const ps=parts(cur);const avail=ps.map((x,i)=>x?i:-1).filter(i=>i>=0);if(!avail.includes(n))n=0;part=n;
+  document.querySelectorAll(".tab").forEach(t=>{t.setAttribute("aria-selected",+t.dataset.t===n);t.hidden=!ps[+t.dataset.t]});
+  $("d-step").textContent=ps[1]?STEPS[n]:"Reflexão";$("d-text").textContent=ps[n];
+  const nxt=avail.find(i=>i>n);$("d-nextpart").textContent=nxt!==undefined?"Continuar a leitura":"Ir para a pergunta";$("d-nextpart").dataset.n=nxt??-1};
+const renderDay=k=>{cur=k;const i=ORD[k],d=D[i];
+  $("d-meta").textContent=`Dia ${k+1} · ${dLabel(k)} · `+d.t.map(x=>T[x]).join(" · ");
+  $("d-q").textContent="“"+d.q+"”";$("d-who").textContent=d.a;$("d-src").textContent=d.o;$("d-p").textContent=d.p;
+  $("d-note").value=notes[i]||"";$("d-saved").textContent="Sua resposta fica salva só neste aparelho.";
+  const on=favs.includes(i);$("d-fav").setAttribute("aria-pressed",on);$("d-fav").querySelector("span").textContent=on?"Guardada":"Guardar";
+  $("d-prev").href="#dia-"+((k-1+N)%N+1);$("d-next").href="#dia-"+((k+1)%N+1);$("d-toast").textContent="";
+  showPart(0)};
+document.querySelectorAll(".tab").forEach(t=>t.onclick=()=>showPart(+t.dataset.t));
+$("d-nextpart").onclick=()=>{const n=+$("d-nextpart").dataset.n;if(n>=0)showPart(n);else{$("d-note").scrollIntoView({behavior:"smooth",block:"center"});$("d-note").focus({preventScroll:true})}};
+document.querySelector(".tabs").addEventListener("keydown",e=>{if(e.key!=="ArrowRight"&&e.key!=="ArrowLeft")return;const n=(part+(e.key==="ArrowRight"?1:2))%3;showPart(n);document.querySelector(`.tab[data-t="${part}"]`).focus()});
+let tmr;$("d-note").addEventListener("input",e=>{const i=ORD[cur],v=e.target.value;if(v.trim())notes[i]=v;else delete notes[i];clearTimeout(tmr);tmr=setTimeout(()=>{store("cc-notes",notes);$("d-saved").textContent="Resposta salva neste aparelho."},400)});
+$("d-fav").onclick=()=>{const i=ORD[cur],p=favs.indexOf(i);p<0?favs.push(i):favs.splice(p,1);store("cc-favs",favs);renderDay(cur);showPart(part);toast(p<0?"Guardada. Você encontra em Guardadas.":"Removida das guardadas.")};
+const toast=m=>{$("d-toast").textContent=m;clearTimeout(toast.t);toast.t=setTimeout(()=>$("d-toast").textContent="",2800)};
+$("d-copy").onclick=async()=>{const i=ORD[cur],d=D[i],e=E[i];
+  const ref=e?`Contexto: ${e[0]}\n\nO que significa: ${e[1]}\n\nNo dia a dia: ${e[2]}`:d.r;
   const txt=`“${d.q}”\n— ${d.a}, ${d.o}\n\n${ref}\n\n${d.p}\n\n#consciênciaemconstrução #filosofia #autoconhecimento #pensamentocrítico #liberdade`;
-  try{await navigator.clipboard.writeText(txt);toast("Legenda copiada. É só colar no post.")}catch(e){toast("Não foi possível copiar aqui. Selecione o texto do cartão manualmente.")}};
-$("search").addEventListener("input",e=>{term=e.target.value;build();list()});
-$("list").addEventListener("click",e=>{const li=e.target.closest("li[data-i]");if(!li)return;show(+li.dataset.i);$("card").scrollIntoView({behavior:"smooth",block:"start"})});
-document.addEventListener("keydown",e=>{if(e.target.tagName==="INPUT")return;if(e.key==="ArrowRight")step(1);if(e.key==="ArrowLeft")step(-1)});
-build();list();show(ORD[doy%ORD.length],false);
+  try{await navigator.clipboard.writeText(txt);toast("Legenda copiada. É só colar no post.")}catch(err){toast("Não foi possível copiar aqui.")}};
+$("d-back").onclick=()=>{location.hash=from==="inicio"?"":from};
+
+/* ---- Calendário ---- */
+let theme="all",month=now.getMonth(),term="";
+$("x-themes").innerHTML=[["all","Todos os temas"],...Object.entries(T)].map(([k,v])=>`<button class="chip" data-k="${k}" aria-pressed="${k==="all"}">${v}</button>`).join("");
+$("x-months").innerHTML=MESC.map((m,i)=>`<button class="chip" data-m="${i}" aria-pressed="${i===month}">${m}</button>`).join("");
+const renderList=()=>{const t=norm(term);
+  let ks=ORD.map((_,k)=>k).filter(k=>theme==="all"||D[ORD[k]].t.includes(theme));
+  if(t)ks=ks.filter(k=>{const d=D[ORD[k]];return norm(d.a+" "+d.q+" "+d.o).includes(t)});else ks=ks.filter(k=>dateOf(k).getMonth()===month);
+  $("x-months").style.opacity=t?.4:1;
+  $("x-list").innerHTML=ks.length?ks.map(item).join(""):'<li class="empty">Nenhuma citação encontrada.</li>'};
+$("x-themes").onclick=e=>{const b=e.target.closest("button");if(!b)return;theme=b.dataset.k;$("x-themes").querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b));renderList()};
+$("x-months").onclick=e=>{const b=e.target.closest("button");if(!b)return;month=+b.dataset.m;$("x-months").querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b));if(term){term="";$("x-search").value=""}renderList()};
+$("x-search").addEventListener("input",e=>{term=e.target.value;renderList()});
+
+/* ---- Guardadas ---- */
+const renderSaved=()=>{const set=new Set([...favs,...Object.keys(notes).map(Number)]);
+  const ks=ORD.map((_,k)=>k).filter(k=>set.has(ORD[k]));
+  $("g-list").innerHTML=ks.length?ks.map(item).join(""):'<li class="empty">Ainda não há nada aqui. Toque em “Guardar” numa citação, ou escreva uma resposta à pergunta do dia.</li>'};
+
+/* ---- Rotas ---- */
+const route=()=>{const h=location.hash.slice(1);let v="inicio";
+  const m=h.match(/^dia-(\d{1,3})$/);
+  if(m&&+m[1]>=1&&+m[1]<=N){v="dia";renderDay(+m[1]-1)}
+  else if(h==="explorar"){v="explorar";renderList();requestAnimationFrame(()=>{const b=$("x-months").querySelector("[aria-pressed=true]");if(b)$("x-months").scrollLeft=b.offsetLeft-$("x-months").clientWidth/2+b.clientWidth/2})}
+  else if(h==="guardadas"){v="guardadas";renderSaved()}
+  else renderHome();
+  if(v!=="dia")from=v;
+  document.querySelectorAll(".view").forEach(s=>s.classList.toggle("on",s.id==="v-"+v));
+  document.querySelectorAll("nav a").forEach(a=>a.toggleAttribute("aria-current",a.dataset.v===v||(v==="dia"&&a.dataset.v===from)));
+  document.querySelectorAll("nav a[aria-current]").forEach(a=>a.setAttribute("aria-current","page"));
+  window.scrollTo(0,0)};
+window.addEventListener("hashchange",route);
+document.addEventListener("keydown",e=>{if(!$("v-dia").classList.contains("on")||/INPUT|TEXTAREA/.test(e.target.tagName)||e.target.closest(".tabs"))return;
+  if(e.key==="ArrowRight")location.hash="dia-"+((cur+1)%N+1);if(e.key==="ArrowLeft")location.hash="dia-"+((cur-1+N)%N+1)});
+route();
 if("serviceWorker" in navigator&&location.protocol.startsWith("http")){navigator.serviceWorker.register("sw.js").catch(()=>{})}
 }
 </script>
