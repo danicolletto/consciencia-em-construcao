@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Consciência em Construção</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Inter+Tight:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calma, íntima, reflexiva — tons pastéis terrosos, muito ar
+   IDEA: um caderno de anotações filosóficas (commonplace book) aberto na página do dia
+   PICTURE: o próprio cartão da citação, grande, com a reflexão e a pergunta
+   COLOUR and TYPE: bege de papel, marrom café com leite, acento dourado; Fraunces + Inter Tight
+   LAYOUT: título curto, cartão no topo, filtros, controles, depois o índice de todas as citações */
+:root{color-scheme:light dark;
+--bg:light-dark(#f6f0e7,#1e1712);--ink:light-dark(#4a3627,#efe4d4);--soft:light-dark(#8a7360,#b9a48e);
+--deep:light-dark(#8c6f56,#3b2d22);--on:#fffaf2;--acc:#d4ae5f;--line:light-dark(#e6dccd,#3a2e25);--chip:light-dark(#efe5d6,#2a211a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Inter Tight",system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:860px;margin:0 auto;padding:clamp(20px,4vw,48px) max(5vw,16px)}
+header h1{font:600 clamp(26px,5vw,38px)/1.05 Fraunces,Georgia,serif;margin:0 0 6px;text-wrap:balance}
+header p{margin:0;color:var(--soft);max-width:60ch}
+.card{background:var(--deep);color:var(--on);border-radius:22px;padding:clamp(22px,5vw,48px);margin:22px 0 18px;position:relative;overflow:hidden}
+.card::before{content:"\201C";position:absolute;right:18px;top:-30px;font:600 200px/1 Fraunces,serif;color:rgba(255,255,255,.07);pointer-events:none}
+.tag{font-size:13px;color:#f6e3b4;margin:0 0 14px}
+.day{font:600 14px "Inter Tight",sans-serif;color:#f1e6d6;margin:0 0 6px}
+.search{width:100%;font:16px "Inter Tight",sans-serif;min-height:46px;padding:0 14px;border-radius:12px;border:1px solid var(--line);background:var(--chip);color:var(--ink);margin:0 0 10px}
+.search:focus-visible{outline:3px solid var(--acc);outline-offset:1px}
+.list .d{font-size:12px;color:var(--soft);font-weight:600}
+blockquote{margin:0;font:400 clamp(22px,4.2vw,32px)/1.25 Fraunces,Georgia,serif;text-wrap:pretty}
+.who{margin:18px 0 0;font-weight:600}
+.src{margin:2px 0 0;font-size:14px;color:#f1e6d6}
+.src i{font-style:italic}
+.ref{border-top:1px solid rgba(246,227,180,.35);margin-top:24px;padding-top:20px;display:grid;gap:14px}
+.ref h3{margin:0 0 4px;font-size:13px;font-weight:600;color:#f6e3b4}
+.ref p{margin:0;max-width:66ch}
+.ask{background:rgba(255,250,242,.12);border-radius:14px;padding:14px 16px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
+.chips button,.ctl button{font:500 15px "Inter Tight",sans-serif;min-height:44px;border-radius:999px;border:1px solid var(--line);background:var(--chip);color:var(--ink);padding:0 16px;cursor:pointer}
+.chips button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.ctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.ctl .pri{background:var(--acc);border-color:var(--acc);color:#3a2a1c;font-weight:600}
+.ctl svg{width:18px;height:18px;vertical-align:-3px;margin-right:6px}
+.fav[aria-pressed=true] svg{fill:var(--acc);stroke:var(--acc)}
+button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.count{color:var(--soft);font-size:14px;margin-left:auto}
+.toast{min-height:22px;font-size:14px;color:var(--soft);margin:10px 0 0}
+h2{font:600 24px/1.1 Fraunces,serif;margin:44px 0 12px}
+.list{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.list li{border-bottom:1px solid var(--line)}
+.list button{all:unset;box-sizing:border-box;display:block;width:100%;padding:14px 4px;cursor:pointer}
+.list button:focus-visible{outline:3px solid var(--acc)}
+.list .q{font-family:Fraunces,serif;font-size:17px;line-height:1.35}
+.list .a{font-size:13px;color:var(--soft);margin-top:3px}
+.list li.on .q{color:light-dark(#9a7425,#e2c27a)}
+footer{color:var(--soft);font-size:13px;margin-top:36px;max-width:66ch}
+@media(max-width:600px){.count{width:100%;margin:4px 0 0}}
+@media(prefers-reduced-motion:no-preference){.card.in{animation:f .45s ease}@keyframes f{from{opacity:.3;transform:translateY(6px)}}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<h1>Consciência em Construção</h1>
+<p>365 citações reais, uma para cada dia do ano, com a fonte exata, uma reflexão e uma pergunta para levar com você.</p>
+</header>
+
+<article class="card" id="card" aria-live="polite">
+<p class="day" id="day"></p>
+<p class="tag" id="tag"></p>
+<blockquote id="q"></blockquote>
+<p class="who" id="who"></p>
+<p class="src" id="src"></p>
+<div class="ref">
+<div><h3>Reflexão</h3><p id="r"></p></div>
+<div class="ask"><h3>Pergunta para você</h3><p id="p"></p></div>
+</div>
+</article>
+
+<div class="chips" id="chips" role="group" aria-label="Filtrar por tema"></div>
+<div class="ctl">
+<button id="prev" aria-label="Citação anterior">Anterior</button>
+<button id="today">Hoje</button>
+<button id="rand" class="pri">Outra reflexão</button>
+<button id="next" aria-label="Próxima citação">Próxima</button>
+<button id="fav" class="fav" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7.5-4.6-9.5-9.2C1.2 8.6 3.4 5 7 5c2 0 3.4 1.1 5 3 1.6-1.9 3-3 5-3 3.6 0 5.8 3.6 4.5 6.8C19.5 16.4 12 21 12 21z"/></svg>Guardar</button>
+<button id="copy">Copiar legenda</button>
+<span class="count" id="count"></span>
+</div>
+<p class="toast" id="toast" role="status"></p>
+
+<h2>Calendário de reflexões</h2>
+<input class="search" id="search" type="search" placeholder="Buscar por autor, obra ou palavra" aria-label="Buscar citações">
+<ul class="list" id="list"></ul>
+
+<footer>Traduções livres para o português a partir dos originais ou de traduções consagradas; a referência indica obra e passagem para conferência. Nenhuma frase popular de autoria duvidosa foi incluída. Seus favoritos ficam salvos apenas neste navegador.</footer>
+</div>
+
+<script src="q1.js"></script><script src="q2.js"></script><script src="q3.js"></script><script src="q4.js"></script><script src="q5.js"></script><script src="q6.js"></script>
+<script>
+{
+const T={auto:"Autoconhecimento",crit:"Pensamento crítico",lib:"Liberdade",frat:"Fraternidade"};
+const D=[
+{a:"Sócrates (por Platão)",q:"Uma vida sem exame não é digna de ser vivida pelo ser humano.",o:"Platão, Apologia de Sócrates, 38a (c. 399 a.C.)",t:["auto","crit"],r:"Sócrates disse isso diante do tribunal que o condenaria à morte. Preferiu morrer a parar de perguntar. Examinar a vida não é viver ansioso, é recusar o piloto automático: saber por que se faz o que se faz.",p:"Que hábito seu você nunca parou para questionar?"},
+{a:"Heráclito",q:"Busquei a mim mesmo.",o:"Fragmento DK 22 B101 (c. 500 a.C.)",t:["auto"],r:"Três palavras de um pensador que via tudo em transformação. Se tudo muda, inclusive nós, conhecer-se não é descobrir uma resposta pronta, é uma investigação que nunca termina.",p:"Em que você é hoje diferente de quem era há cinco anos?"},
+{a:"Epicteto",q:"Não são as coisas que perturbam os homens, mas as opiniões que eles têm sobre as coisas.",o:"Encheirídion (Manual), §5 (c. 125 d.C.)",t:["auto","lib"],r:"Epicteto nasceu escravizado e ensinou que, entre o fato e a reação, existe o julgamento que fazemos. Não é negar a dor, é perceber quanto do sofrimento vem da história que contamos sobre ela.",p:"O que está te incomodando hoje é o fato em si ou a interpretação que você fez dele?"},
+{a:"Epicteto",q:"Algumas coisas dependem de nós; outras não dependem de nós.",o:"Encheirídion (Manual), §1 (c. 125 d.C.)",t:["lib"],r:"É a primeira frase do Manual e a base de todo o estoicismo. Nossos juízos, escolhas e esforços dependem de nós; a opinião alheia, o passado e o resultado final, não. Liberdade começa por saber onde está a fronteira.",p:"Quanta energia você gastou esta semana com algo que não depende de você?"},
+{a:"Marco Aurélio",q:"Olha para dentro. Dentro está a fonte do bem, e ela pode sempre jorrar, se sempre cavares.",o:"Meditações, livro VII, §59 (c. 170–180 d.C.)",t:["auto"],r:"O imperador mais poderoso do mundo escrevia estas notas só para si, no meio de guerras. Ele não buscava o bem em títulos ou aplausos, mas num trabalho interior contínuo, como quem cava um poço.",p:"Qual pequena prática diária te ajuda a 'cavar' dentro de você?"},
+{a:"Sêneca",q:"Tudo, Lucílio, nos é alheio; só o tempo é nosso.",o:"Cartas a Lucílio, Carta 1 (c. 62–65 d.C.)",t:["auto"],r:"Bens, cargos e até a saúde podem ser tirados. O tempo é a única posse verdadeira, e mesmo assim o entregamos a qualquer um, sem cobrar. Sêneca convida a contabilizar as horas como contabilizamos o dinheiro.",p:"A quem ou a quê você tem dado seu tempo sem perceber?"},
+{a:"Sêneca",q:"Não recebemos uma vida breve, mas a tornamos breve.",o:"Sobre a Brevidade da Vida, cap. 1 (c. 49 d.C.)",t:["auto","lib"],r:"A vida não é curta demais; é mal usada. Adiamos o essencial para um futuro que ninguém garante. A frase não pede pressa, pede presença.",p:"O que você está adiando que, no fundo, considera importante?"},
+{a:"Epicuro",q:"Que ninguém, sendo jovem, demore a filosofar, nem, sendo velho, se canse de filosofar.",o:"Carta a Meneceu, §122 (séc. III a.C.)",t:["crit"],r:"Para Epicuro, filosofar não era coisa de especialista, mas cuidado com a própria alma, em qualquer idade. Nunca é cedo nem tarde para pensar com mais clareza sobre como viver.",p:"Que grande pergunta sobre a vida você deixou de se fazer?"},
+{a:"Aristóteles",q:"Tornamo-nos justos praticando atos justos, temperantes praticando atos temperantes, corajosos praticando atos corajosos.",o:"Ética a Nicômaco, livro II, cap. 1, 1103b (séc. IV a.C.)",t:["auto","frat"],r:"Ninguém nasce virtuoso: o caráter é construído pela repetição, como um músico aprende tocando. A boa notícia é que ele pode ser treinado, um gesto de cada vez.",p:"Que virtude você quer ter e qual ato pequeno a exercitaria hoje?"},
+{a:"Lao-Tsé",q:"Quem conhece os outros é sábio; quem conhece a si mesmo é iluminado.",o:"Tao Te Ching, cap. 33 (c. séc. IV a.C.)",t:["auto"],r:"Entender as pessoas é útil; entender a si mesmo é transformador. No mesmo capítulo, o texto diz que vencer os outros exige força, mas vencer a si mesmo exige verdadeira força.",p:"O que você entende melhor nos outros do que em si?"},
+{a:"Confúcio",q:"Saber que se sabe o que se sabe, e saber que não se sabe o que não se sabe: eis o verdadeiro saber.",o:"Analectos (Lunyu), 2.17 (compilado c. séc. V–IV a.C.)",t:["crit"],r:"Confúcio diz isso a um discípulo confiante demais. A honestidade intelectual começa por admitir os limites do que sabemos, e é isso que abre espaço para aprender.",p:"Sobre que assunto você fala com mais certeza do que realmente tem?"},
+{a:"Buda (Dhammapada)",q:"A mente precede todas as coisas; a mente é sua guia, a mente as forma.",o:"Dhammapada, verso 1 (cânone Pāli, c. séc. III a.C.)",t:["auto"],r:"O primeiro verso do Dhammapada coloca a mente na origem das ações e de suas consequências. Cuidar do que pensamos é cuidar do que nos tornamos e do que causamos nos outros.",p:"Que pensamento tem guiado seus dias ultimamente?"},
+{a:"Buda (Dhammapada)",q:"O eu é o refúgio do eu; que outro refúgio poderia haver?",o:"Dhammapada, verso 160 (cânone Pāli, c. séc. III a.C.)",t:["auto","lib"],r:"Não é um convite ao isolamento, mas à responsabilidade: ninguém pode fazer por nós o trabalho interior. Quem se torna seu próprio apoio fica menos refém da aprovação alheia.",p:"Quando foi a última vez que você foi um bom apoio para si mesmo?"},
+{a:"Santo Agostinho",q:"Os homens vão admirar as alturas dos montes, as ondas do mar, o curso dos rios e o movimento dos astros, e passam ao largo de si mesmos.",o:"Confissões, livro X, cap. 8 (c. 397–400)",t:["auto"],r:"Agostinho se espanta com a imensidão da memória e da mente humana, que achamos menos digna de admiração que uma paisagem. O maior território a explorar é interior.",p:"O que te surpreenderia se você se observasse com a mesma curiosidade de um viajante?"},
+{a:"Michel de Montaigne",q:"A maior coisa do mundo é saber pertencer a si mesmo.",o:"Ensaios, livro I, cap. 39, \"Da solidão\" (1580)",t:["lib","auto"],r:"Montaigne recomendava guardar uma 'loja dos fundos' só nossa, onde nossa liberdade não depende de ninguém. Pertencer a si não é egoísmo, é não se perder nas expectativas dos outros.",p:"Em que situação você sente que deixa de pertencer a si mesmo?"},
+{a:"René Descartes",q:"Nunca aceitar coisa alguma como verdadeira sem que a conhecesse evidentemente como tal.",o:"Discurso do Método, parte II, primeira regra (1637)",t:["crit"],r:"É a primeira das quatro regras do método cartesiano. Diante de notícias, boatos e opiniões, a dúvida metódica continua atual: suspender o juízo até ter boas razões.",p:"Que crença sua você nunca verificou de verdade?"},
+{a:"Blaise Pascal",q:"Toda a infelicidade dos homens vem de uma só coisa: não saber permanecer em repouso num quarto.",o:"Pensamentos, fr. 139 (Brunschvicg) / 136 (Lafuma) (publ. 1670)",t:["auto"],r:"Pascal via na agitação constante uma fuga de nós mesmos. Séculos antes das telas, ele já descrevia a dificuldade de ficar a sós com os próprios pensamentos.",p:"Você consegue ficar dez minutos em silêncio, sem estímulo algum? O que aparece?"},
+{a:"Baruch Espinosa",q:"Não rir, não lamentar, nem detestar, mas compreender.",o:"Tratado Político, cap. I, §4 (1677)",t:["crit"],r:"Espinosa queria estudar as ações humanas com a serenidade de quem estuda a natureza. Antes de zombar ou condenar, tentar entender as causas: é a base do pensamento crítico e da compaixão.",p:"Quem você julgou recentemente sem antes tentar compreender?"},
+{a:"Baruch Espinosa",q:"Tudo o que é excelente é tão difícil quanto raro.",o:"Ética, parte V, escólio da proposição 42 (1677)",t:["auto"],r:"É a última frase da Ética. Espinosa admite que o caminho para a liberdade interior é árduo, mas possível. A dificuldade não é sinal de erro, é parte do valor.",p:"Que conquista valiosa sua só veio depois de muita dificuldade?"},
+{a:"Jean-Jacques Rousseau",q:"O homem nasceu livre, e por toda parte encontra-se a ferros.",o:"Do Contrato Social, livro I, cap. 1 (1762)",t:["lib","crit"],r:"Rousseau questiona o que torna legítimas as correntes da vida social. A frase convida a perguntar quais limites aceitamos por acordo justo e quais apenas por costume ou medo.",p:"Que 'corrente' você carrega só porque sempre foi assim?"},
+{a:"Immanuel Kant",q:"Sapere aude! Tem a coragem de te servires do teu próprio entendimento!",o:"Resposta à pergunta: Que é o Esclarecimento?, 1784",t:["crit","lib"],r:"Para Kant, a menoridade não vem da falta de inteligência, mas da preguiça e do medo de pensar sem tutela. Esclarecer-se é ousar pensar por conta própria.",p:"Em que assunto você deixa os outros pensarem por você?"},
+{a:"Immanuel Kant",q:"Age de tal maneira que uses a humanidade, tanto na tua pessoa como na de qualquer outro, sempre ao mesmo tempo como fim e nunca simplesmente como meio.",o:"Fundamentação da Metafísica dos Costumes, 2ª seção (1785)",t:["frat"],r:"Cada pessoa tem dignidade, não preço. Usar alguém apenas como ferramenta para nossos objetivos é negar sua humanidade, e a regra vale também para como tratamos a nós mesmos.",p:"Em alguma relação sua, alguém virou apenas um meio para um fim?"},
+{a:"Mary Wollstonecraft",q:"Não desejo que elas tenham poder sobre os homens, mas sobre si mesmas.",o:"Reivindicação dos Direitos da Mulher, cap. 4 (1792)",t:["lib"],r:"Wollstonecraft defendia que a educação desse às mulheres razão e autonomia, não armas de sedução. A liberdade mais profunda é o domínio sobre a própria vida.",p:"Sobre que área da sua vida você gostaria de ter mais autonomia?"},
+{a:"Ralph Waldo Emerson",q:"Nada é, afinal, sagrado senão a integridade da sua própria mente.",o:"Autoconfiança (Self-Reliance), Ensaios, 1841",t:["lib","auto"],r:"Emerson defende confiar na própria voz interior em vez de se conformar à multidão. Integridade, aqui, é ser inteiro: pensar, dizer e fazer a mesma coisa.",p:"Onde há distância entre o que você pensa e o que você faz?"},
+{a:"Søren Kierkegaard",q:"A vida só pode ser compreendida olhando-se para trás; mas só pode ser vivida olhando-se para a frente.",o:"Diários, 1843 (caderno JJ, anotação 167)",t:["auto"],r:"Nunca teremos clareza total antes de agir. O sentido costuma aparecer depois, e por isso viver exige coragem para escolher sem todas as respostas.",p:"Que decisão você adia esperando uma certeza que talvez nunca venha?"},
+{a:"Henry David Thoreau",q:"Fui para os bosques porque desejava viver deliberadamente, enfrentar apenas os fatos essenciais da vida.",o:"Walden, cap. 2, \"Onde vivi e para que vivi\" (1854)",t:["lib"],r:"Thoreau passou dois anos numa cabana para descobrir do que realmente precisava. Viver deliberadamente é escolher, e não apenas acumular por inércia.",p:"Do que você poderia abrir mão para viver com mais intenção?"},
+{a:"John Stuart Mill",q:"Quem conhece apenas o seu lado da questão sabe pouco sobre ela.",o:"Sobre a Liberdade, cap. 2 (1859)",t:["crit"],r:"Mill defendia ouvir os melhores argumentos contrários, não as versões caricatas. Só quem entende bem a posição oposta pode dizer que tem razão de verdade.",p:"Você consegue explicar a opinião contrária à sua de um jeito que quem a defende aprovaria?"},
+{a:"John Stuart Mill",q:"Sobre si mesmo, sobre o próprio corpo e a própria mente, o indivíduo é soberano.",o:"Sobre a Liberdade, cap. 1 (1859)",t:["lib"],r:"É o princípio do dano: a sociedade só pode limitar a liberdade de alguém para evitar dano a outros. No que diz respeito apenas a nós, a escolha é nossa.",p:"Que escolha sobre sua própria vida você ainda deixa outros decidirem?"},
+{a:"Friedrich Nietzsche",q:"O que diz a tua consciência? — \"Deves tornar-te aquele que és.\"",o:"A Gaia Ciência, §270 (1882)",t:["auto"],r:"Nietzsche retoma o poeta grego Píndaro. Tornar-se quem se é não é encontrar uma essência pronta, é criar-se com coragem, abandonando o que foi imposto e não escolhido.",p:"O que em você é seu de verdade, e o que é só herança não examinada?"},
+{a:"Bertrand Russell",q:"A causa fundamental do problema é que, no mundo moderno, os estúpidos estão cheios de certezas, enquanto os inteligentes estão cheios de dúvidas.",o:"\"O Triunfo da Estupidez\" (1933), em Mortals and Others",t:["crit"],r:"Russell escreveu isso ao ver a ascensão dos fanatismos na Europa. Dúvida não é fraqueza: é o que nos mantém abertos a corrigir erros. Desconfiar das próprias certezas é um ato de inteligência.",p:"Qual é a sua certeza mais firme, e o que te faria mudar de ideia?"},
+{a:"Viktor Frankl",q:"Tudo pode ser tirado de uma pessoa, exceto uma coisa: a última das liberdades humanas — escolher a própria atitude em qualquer circunstância.",o:"Em Busca de Sentido (1946)",t:["lib"],r:"Frankl, psiquiatra, sobreviveu a campos de concentração e observou que, mesmo ali, alguns escolhiam a dignidade. Quando não podemos mudar a situação, ainda podemos escolher como respondemos a ela.",p:"Diante de uma situação que você não pode mudar, que atitude você quer escolher?"},
+{a:"Jean-Paul Sartre",q:"O homem está condenado a ser livre.",o:"O Existencialismo é um Humanismo (1946)",t:["lib"],r:"Condenado porque não escolheu nascer, e livre porque é responsável por tudo o que faz. Para Sartre, não há desculpas fixas: somos o que fazemos com o que fizeram de nós.",p:"Que desculpa você usa para não assumir uma escolha?"},
+{a:"Simone de Beauvoir",q:"Ninguém nasce mulher: torna-se mulher.",o:"O Segundo Sexo, vol. II, parte I (1949)",t:["lib","crit"],r:"Beauvoir mostra que muitos papéis tidos como 'naturais' são construídos pela cultura. Perceber isso abre espaço para escolher, em vez de apenas repetir o que nos foi ensinado sobre quem devemos ser.",p:"Que papel você exerce só porque lhe disseram que era o seu?"},
+{a:"Martin Luther King Jr.",q:"A injustiça em qualquer lugar é uma ameaça à justiça em todo lugar.",o:"Carta da Prisão de Birmingham (16 de abril de 1963)",t:["frat"],r:"Escrita de dentro de uma cela, a carta lembra que estamos presos numa rede de mutualidade. A injustiça contra um não é problema só dele: indiferença também é uma escolha.",p:"Que injustiça próxima de você você tem preferido não ver?"},
+{a:"Paulo Freire",q:"Ninguém educa ninguém, ninguém educa a si mesmo, os homens se educam entre si, mediatizados pelo mundo.",o:"Pedagogia do Oprimido, cap. 2 (1968)",t:["frat","crit"],r:"Freire critica a educação 'bancária', em que um deposita saber no outro. Aprender de verdade é diálogo: ninguém sabe tudo, ninguém ignora tudo, e crescemos juntos.",p:"O que você aprendeu recentemente com alguém de quem não esperava aprender?"}
+];
+(window.Q||[]).forEach(x=>D.push({a:x[0],q:x[1],o:x[2],t:x[3].split(" "),r:x[4],p:x[5]}));
+/* ordem fixa e misturada (semente constante) para variar autores dia a dia */
+const ORD=D.map((_,i)=>i);{let s=20261127;const rnd=()=>(s=(s*1103515245+12345)%2147483648)/2147483648;for(let i=ORD.length-1;i>0;i--){const j=Math.floor(rnd()*(i+1));[ORD[i],ORD[j]]=[ORD[j],ORD[i]]}}
+const DAY={};ORD.forEach((qi,k)=>DAY[qi]=k);
+const MES=["janeiro","fevereiro","março","abril","maio","junho","julho","agosto","setembro","outubro","novembro","dezembro"];
+const dLabel=k=>{const d=new Date(2025,0,1+k);return `Dia ${k+1} · ${d.getDate()} de ${MES[d.getMonth()]}`};
+const $=id=>document.getElementById(id);
+let favs=[];try{favs=JSON.parse(localStorage.getItem("cc-favs")||"[]")}catch(e){}
+const save=()=>{try{localStorage.setItem("cc-favs",JSON.stringify(favs))}catch(e){}};
+let filt="all",pool=[],cur=0,term="";
+const now=new Date();const doy=Math.floor((new Date(now.getFullYear(),now.getMonth(),now.getDate())-new Date(now.getFullYear(),0,1))/864e5);
+const norm=s=>s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");
+const build=()=>{const t=norm(term);pool=ORD.filter(i=>(filt==="all"||(filt==="fav"?favs.includes(i):D[i].t.includes(filt)))&&(!t||norm(D[i].a+" "+D[i].q+" "+D[i].o).includes(t)))};
+const chips=[["all","Todas"],...Object.entries(T),["fav","Guardadas"]];
+$("chips").innerHTML=chips.map(([k,v])=>`<button data-k="${k}" aria-pressed="${k==="all"}">${v}</button>`).join("");
+const esc=s=>s.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const show=(i,anim=true)=>{
+  cur=i;const d=D[i];
+  $("day").textContent=dLabel(DAY[i]);$("tag").textContent=d.t.map(k=>T[k]).join(" · ");
+  $("q").textContent="“"+d.q+"”";$("who").textContent=d.a;$("src").textContent=d.o;
+  $("r").textContent=d.r;$("p").textContent=d.p;
+  $("fav").setAttribute("aria-pressed",favs.includes(i));
+  $("fav").lastChild.textContent=favs.includes(i)?"Guardada":"Guardar";
+  const pos=pool.indexOf(i);$("count").textContent=pos>=0?`${pos+1} de ${pool.length}`:"";
+  document.querySelectorAll("#list li").forEach(li=>li.classList.toggle("on",+li.dataset.i===i));
+  if(anim){const c=$("card");c.classList.remove("in");void c.offsetWidth;c.classList.add("in")}
+};
+const list=()=>{$("list").innerHTML=pool.length?pool.map(i=>`<li data-i="${i}"><button><div class="d">${dLabel(DAY[i])}</div><div class="q">${esc(D[i].q)}</div><div class="a">${esc(D[i].a)} — ${esc(D[i].o)}</div></button></li>`).join(""):`<li style="padding:16px 4px;color:var(--soft)">${filt==="fav"&&!term?"Nenhuma citação guardada ainda. Toque em “Guardar” nas que tocarem você.":"Nenhuma citação encontrada para essa busca."}</li>`;document.querySelectorAll("#list li").forEach(li=>li.classList.toggle("on",+li.dataset.i===cur))};
+const step=n=>{if(!pool.length)return;let p=pool.indexOf(cur);p=p<0?0:(p+n+pool.length)%pool.length;show(pool[p])};
+const toast=m=>{$("toast").textContent=m;clearTimeout(toast.t);toast.t=setTimeout(()=>$("toast").textContent="",2600)};
+$("chips").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;filt=b.dataset.k;
+  document.querySelectorAll("#chips button").forEach(x=>x.setAttribute("aria-pressed",x===b));build();list();
+  if(pool.length&&!pool.includes(cur))show(pool[0]);else show(cur,false)});
+$("today").onclick=()=>show(ORD[doy%ORD.length]);
+$("prev").onclick=()=>step(-1);$("next").onclick=()=>step(1);
+$("rand").onclick=()=>{if(pool.length<2)return step(1);let j;do{j=pool[Math.floor(Math.random()*pool.length)]}while(j===cur);show(j)};
+$("fav").onclick=()=>{const k=favs.indexOf(cur);k<0?favs.push(cur):favs.splice(k,1);save();
+  if(filt==="fav"){build();list()}show(cur,false);toast(k<0?"Guardada nas suas citações.":"Removida das guardadas.")};
+$("copy").onclick=async()=>{const d=D[cur];
+  const txt=`“${d.q}”\n— ${d.a}, ${d.o}\n\n${d.r}\n\n${d.p}\n\n#consciênciaemconstrução #filosofia #autoconhecimento #pensamentocrítico #liberdade`;
+  try{await navigator.clipboard.writeText(txt);toast("Legenda copiada. É só colar no post.")}catch(e){toast("Não foi possível copiar aqui. Selecione o texto do cartão manualmente.")}};
+$("search").addEventListener("input",e=>{term=e.target.value;build();list()});
+$("list").addEventListener("click",e=>{const li=e.target.closest("li[data-i]");if(!li)return;show(+li.dataset.i);$("card").scrollIntoView({behavior:"smooth",block:"start"})});
+document.addEventListener("keydown",e=>{if(e.target.tagName==="INPUT")return;if(e.key==="ArrowRight")step(1);if(e.key==="ArrowLeft")step(-1)});
+build();list();show(ORD[doy%ORD.length],false);
+}
+</script>
+</body>
+</html>
