@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Consciência em Construção</title>
 <link rel="manifest" href="manifest.json">
-<meta name="theme-color" content="#8c6f56">
+<meta name="theme-color" content="#f3ece0">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -17,9 +17,10 @@
    COLOUR and TYPE: bege de papel, marrom café com leite, acento dourado; Fraunces + Inter Tight
    LAYOUT: telas separadas (Hoje, Citação, Explorar, Guardadas) com barra de navegação fixa embaixo */
 :root{color-scheme:light dark;
---bg:light-dark(#f6f0e7,#1e1712);--ink:light-dark(#4a3627,#efe4d4);--soft:light-dark(#8a7360,#b9a48e);
---deep:light-dark(#8c6f56,#3b2d22);--on:#fffaf2;--acc:#d4ae5f;--gold:light-dark(#9a7425,#e2c27a);
---line:light-dark(#e6dccd,#3a2e25);--chip:light-dark(#efe5d6,#2a211a);--paper:light-dark(#fffaf3,#261d17)}
+--bg:light-dark(#f3ece0,#1e1712);--ink:light-dark(#3f2f22,#efe4d4);--soft:light-dark(#857060,#b9a48e);
+--deep:light-dark(#fcf8f0,#2c221b);--on:light-dark(#3f2f22,#f6ecdf);--onsoft:light-dark(#857060,#c9b8a4);--oacc:light-dark(#a07a2c,#e2c27a);
+--acc:#d9b56a;--gold:light-dark(#9a7425,#e2c27a);
+--line:light-dark(#e4d9c7,#3a2e25);--chip:light-dark(#ebe2d3,#2a211a);--paper:light-dark(#fcf8f0,#261d17)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:16px}
@@ -32,12 +33,12 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Inter Tight"
 .hello{color:var(--soft);font-size:15px;margin:0}
 h1{font:600 clamp(28px,6vw,40px)/1.08 Fraunces,Georgia,serif;margin:2px 0 22px;text-wrap:balance}
 h2{font:600 clamp(24px,5vw,32px)/1.1 Fraunces,Georgia,serif;margin:0 0 16px}
-.card{background:var(--deep);color:var(--on);border-radius:24px;padding:clamp(24px,6vw,44px);position:relative;overflow:hidden}
-.card::before{content:"\201C";position:absolute;right:16px;top:-34px;font:600 210px/1 Fraunces,serif;color:rgba(255,255,255,.08);pointer-events:none}
-.meta{font:600 13px "Inter Tight",sans-serif;color:#f6e3b4;margin:0 0 14px}
+.card{background:var(--deep);color:var(--on);border:1px solid var(--line);box-shadow:0 1px 2px rgba(80,60,40,.05),0 12px 32px -18px rgba(80,60,40,.25);border-radius:24px;padding:clamp(24px,6vw,44px);position:relative;overflow:hidden}
+.card::before{content:"\201C";position:absolute;right:16px;top:-34px;font:600 210px/1 Fraunces,serif;color:light-dark(rgba(160,122,44,.12),rgba(226,194,122,.1));pointer-events:none}
+.meta{font:600 13px "Inter Tight",sans-serif;color:var(--oacc);margin:0 0 14px}
 blockquote{margin:0;font:400 clamp(23px,5vw,32px)/1.28 Fraunces,Georgia,serif;text-wrap:pretty}
 .who{margin:20px 0 0;font-weight:600}
-.src{margin:2px 0 0;font-size:14px;color:#f1e6d6}
+.src{margin:2px 0 0;font-size:14px;color:var(--onsoft)}
 .btn{font:600 15px "Inter Tight",sans-serif;min-height:46px;border-radius:999px;border:1px solid var(--line);background:var(--chip);color:var(--ink);padding:0 18px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none}
 .btn svg{width:18px;height:18px}
 .btn.pri{background:var(--acc);border-color:var(--acc);color:#3a2a1c}
@@ -50,7 +51,7 @@ blockquote{margin:0;font:400 clamp(23px,5vw,32px)/1.28 Fraunces,Georgia,serif;te
 .back svg{width:18px;height:18px}
 .tabs{display:flex;gap:6px;margin:22px 0 0;background:var(--chip);border-radius:999px;padding:5px;border:1px solid var(--line)}
 .tab{flex:1;font:600 14px "Inter Tight",sans-serif;min-height:42px;border:0;border-radius:999px;background:none;color:var(--soft);cursor:pointer;padding:0 6px}
-.tab[aria-selected=true]{background:var(--deep);color:var(--on)}
+.tab[aria-selected=true]{background:var(--ink);color:var(--bg)}
 .panel{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:20px 22px;margin-top:10px;min-height:150px}
 .panel p{margin:0;font-size:17px;max-width:62ch}
 .step{color:var(--soft);font-size:13px;margin:0 0 6px;font-weight:600}
@@ -81,6 +82,15 @@ nav a{display:flex;flex-direction:column;align-items:center;gap:2px;min-height:5
 nav a svg{width:22px;height:22px}
 nav a[aria-current=page]{color:var(--ink)}
 nav a[aria-current=page] svg{stroke:var(--gold)}
+dialog{border:0;padding:0;border-radius:22px;background:var(--bg);color:var(--ink);width:min(440px,94vw);max-height:94vh;box-shadow:0 20px 60px rgba(40,30,20,.35)}
+dialog::backdrop{background:rgba(40,30,20,.45)}
+.dlg{padding:18px 18px 20px;display:grid;gap:12px}
+.dlg h3{margin:0;font:600 20px Fraunces,Georgia,serif}
+.dlg canvas{width:100%;height:auto;max-height:56vh;object-fit:contain;border-radius:12px;border:1px solid var(--line);background:#f6efe2}
+.seg{display:flex;gap:6px;background:var(--chip);border-radius:999px;padding:4px;border:1px solid var(--line)}
+.seg button{flex:1;min-height:40px;border:0;border-radius:999px;background:none;color:var(--soft);font:600 14px "Inter Tight",sans-serif;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.dlg .row{margin:0}.dlg .row .btn{flex:1}
 footer{color:var(--soft);font-size:13px;margin-top:34px;max-width:62ch}
 </style>
 </head>
@@ -128,10 +138,21 @@ footer{color:var(--soft);font-size:13px;margin-top:34px;max-width:62ch}
 </div>
 <div class="row">
 <button class="btn fav" id="d-fav" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7.5-4.6-9.5-9.2C1.2 8.6 3.4 5 7 5c2 0 3.4 1.1 5 3 1.6-1.9 3-3 5-3 3.6 0 5.8 3.6 4.5 6.8C19.5 16.4 12 21 12 21z"/></svg><span>Guardar</span></button>
+<button class="btn pri" id="d-share"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="9" cy="9" r="2"/><path d="m21 15-5-5L5 21"/></svg>Compartilhar imagem</button>
 <button class="btn" id="d-copy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>Copiar legenda</button>
 </div>
 <p class="toast" id="d-toast" role="status"></p>
 <div class="pager"><a class="btn" id="d-prev" href="#">← Dia anterior</a><a class="btn" id="d-next" href="#">Próximo dia →</a></div>
+<dialog id="share-dlg" aria-label="Compartilhar imagem">
+<div class="dlg">
+<h3>Imagem para compartilhar</h3>
+<div class="seg" role="group" aria-label="Formato"><button data-f="post" aria-pressed="true">Post (4:5)</button><button data-f="story" aria-pressed="false">Story (9:16)</button></div>
+<canvas id="share-cv" width="1080" height="1350" aria-label="Prévia da imagem"></canvas>
+<div class="row"><button class="btn pri" id="s-go">Compartilhar</button><button class="btn" id="s-dl">Baixar</button></div>
+<p class="hint" id="s-msg">Dica: toque em “Copiar legenda” antes, para colar o texto no post.</p>
+<button class="btn" id="s-close">Fechar</button>
+</div>
+</dialog>
 </section>
 
 <section class="view" id="v-explorar">
@@ -215,6 +236,45 @@ $("d-copy").onclick=async()=>{const i=ORD[cur],d=D[i],e=E[i];
   const ref=e?`Contexto: ${e[0]}\n\nO que significa: ${e[1]}\n\nNo dia a dia: ${e[2]}`:d.r;
   const txt=`“${d.q}”\n— ${d.a}, ${d.o}\n\n${ref}\n\n${d.p}\n\n#consciênciaemconstrução #filosofia #autoconhecimento #pensamentocrítico #liberdade`;
   try{await navigator.clipboard.writeText(txt);toast("Legenda copiada. É só colar no post.")}catch(err){toast("Não foi possível copiar aqui.")}};
+/* ---- Imagem para Instagram ---- */
+let fmt="post";const cv=$("share-cv"),cx=cv.getContext("2d");
+const owl=new Image();owl.src="icon-192.png";
+const wrap=(t,max)=>{const w=t.split(" "),L=[];let l="";for(const x of w){const tt=l?l+" "+x:x;if(cx.measureText(tt).width>max&&l){L.push(l);l=x}else l=tt}if(l)L.push(l);return L};
+const drawImg=async()=>{const i=ORD[cur],d=D[i];const W=1080,H=fmt==="post"?1350:1920;cv.width=W;cv.height=H;
+  try{await Promise.all([document.fonts.load('400 60px Fraunces'),document.fonts.load('600 36px "Inter Tight"')])}catch(e){}
+  const SERIF='Fraunces, Georgia, serif',SANS='"Inter Tight", Arial, sans-serif';
+  cx.fillStyle="#f6efe2";cx.fillRect(0,0,W,H);
+  cx.strokeStyle="#c9a668";cx.lineWidth=3;cx.strokeRect(48,48,W-96,H-96);
+  cx.textAlign="center";cx.textBaseline="alphabetic";
+  cx.fillStyle="#857060";cx.font=`600 30px ${SANS}`;cx.fillText("Consciência em Construção",W/2,140);
+  const maxW=W-260,areaTop=200,areaBot=H-230;
+  cx.font=`400 26px ${SANS}`;const src=wrap(d.o,W-280).slice(0,2);
+  const markH=150,gap1=40,authH=60+src.length*36;
+  let size=fmt==="post"?66:78,lines,lh;
+  for(;size>=34;size-=2){cx.font=`400 ${size}px ${SERIF}`;lines=wrap("“"+d.q+"”",maxW);lh=size*1.3;if(markH+lines.length*lh+gap1+authH<=areaBot-areaTop)break}
+  const blockH=markH+lines.length*lh+gap1+authH;let y=areaTop+(areaBot-areaTop-blockH)/2;
+  cx.fillStyle="rgba(201,166,104,.45)";cx.font=`600 230px ${SERIF}`;cx.fillText("\u201C",W/2,y+190);
+  y+=markH;cx.fillStyle="#3f2f22";cx.font=`400 ${size}px ${SERIF}`;
+  lines.forEach((l,k)=>cx.fillText(l,W/2,y+size+k*lh));
+  y+=lines.length*lh+gap1;
+  cx.fillStyle="#c9a668";cx.fillRect(W/2-40,y,80,3);
+  cx.fillStyle="#3f2f22";cx.font=`600 38px ${SANS}`;cx.fillText(d.a,W/2,y+54);
+  cx.fillStyle="#857060";cx.font=`400 26px ${SANS}`;src.forEach((l,k)=>cx.fillText(l,W/2,y+100+k*36));
+  const by=H-130;if(owl.complete&&owl.naturalWidth){cx.save();cx.beginPath();cx.arc(W/2-250,by-10,34,0,7);cx.clip();cx.drawImage(owl,W/2-284,by-44,68,68);cx.restore()}
+  cx.fillStyle="#3f2f22";cx.font=`600 30px ${SANS}`;cx.textAlign="left";cx.fillText("@cons.cienciaemconstrucao",W/2-200,by);cx.textAlign="center"};
+const blob=()=>new Promise(r=>cv.toBlob(r,"image/png"));
+const sMsg=m=>{$("s-msg").textContent=m};
+$("d-share").onclick=async()=>{fmt="post";document.querySelectorAll(".seg button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.f===fmt));sMsg("Dica: toque em “Copiar legenda” antes, para colar o texto no post.");$("share-dlg").showModal();await drawImg()};
+document.querySelector(".seg").onclick=async e=>{const b=e.target.closest("button");if(!b)return;fmt=b.dataset.f;document.querySelectorAll(".seg button").forEach(x=>x.setAttribute("aria-pressed",x===b));await drawImg()};
+$("s-close").onclick=()=>$("share-dlg").close();
+$("share-dlg").addEventListener("click",e=>{if(e.target===$("share-dlg"))$("share-dlg").close()});
+const fname=()=>`consciencia-dia-${cur+1}-${fmt}.png`;
+const download=async()=>{try{const b=await blob();const a=document.createElement("a");a.href=URL.createObjectURL(b);a.download=fname();document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);sMsg("Imagem baixada. Abra o Instagram e escolha a imagem da galeria.")}catch(e){sMsg("Não foi possível baixar aqui. Abra o app pelo link do GitHub.")}};
+$("s-dl").onclick=download;
+$("s-go").onclick=async()=>{try{const b=await blob();const f=new File([b],fname(),{type:"image/png"});
+  if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],title:"Consciência em Construção"});sMsg("Pronto!")}
+  else{sMsg("Este aparelho não permite compartilhar direto; vou baixar a imagem.");await download()}}
+  catch(e){if(e&&e.name==="AbortError")return;sMsg("Não foi possível compartilhar aqui; tente “Baixar”.")}};
 $("d-back").onclick=()=>{location.hash=from==="inicio"?"":from};
 
 /* ---- Calendário ---- */
